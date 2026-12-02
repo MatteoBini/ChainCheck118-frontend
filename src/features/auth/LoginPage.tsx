@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
-import { LinkIcon } from 'lucide-react';
+import { ArrowLeft, LinkIcon } from 'lucide-react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { ApiError, USE_MOCKS } from '@/app/api';
 import { homePathFor } from '@/components/layout';
@@ -69,6 +69,10 @@ export function LoginPage() {
   return (
     <main className="auth">
       <section className="card auth-card" aria-labelledby="login-title">
+        <Link to="/" className="link ab-back auth-back">
+          <ArrowLeft size={15} aria-hidden="true" />
+          Torna alla home
+        </Link>
         <Link to="/" className="sb-brand auth-brand" aria-label="ChainCheck118 – torna alla home">
           <span className="sb-brand-mark" aria-hidden="true">
             <LinkIcon size={16} strokeWidth={2} />

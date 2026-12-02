@@ -806,6 +806,11 @@ a {
   border-radius: var(--r-ctl);
 }
 
+.auth-back {
+  align-self: flex-start;
+  margin-bottom: -8px;
+}
+
 /* ---------- Landing ---------- */
 .lp {
   display: grid;
@@ -873,7 +878,15 @@ a {
 }
 
 .lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 32px;
+}
+
+.lp-repo {
+  min-height: 48px;
+  font-size: 15px;
 }
 
 .lp-cta {
