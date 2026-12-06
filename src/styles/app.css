@@ -1109,29 +1109,72 @@ a {
   color: var(--ink2);
 }
 
-.ab-steps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+.ab-docs-lead {
+  margin-top: 12px;
+  max-width: 640px;
+}
+
+.ab-docs {
   margin: 20px 0 0;
   padding: 0;
   list-style: none;
-}
-
-.ab-step {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px 20px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-card);
 }
 
-.ab-step-n {
+.ab-doc {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line2);
+}
+
+.ab-doc:last-child {
+  border-bottom: 0;
+}
+
+.ab-doc-n {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--acc);
+}
+
+.ab-doc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ab-doc-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.ab-doc-title svg {
+  flex-shrink: 0;
+  color: var(--ink3);
+}
+
+.ab-doc-title:hover {
+  color: var(--acc);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ab-doc-dl {
+  gap: 6px;
+  text-decoration: none;
 }
 
 .ab-list {
@@ -1181,8 +1224,14 @@ a {
 }
 
 @media (max-width: 640px) {
-  .ab-steps {
-    grid-template-columns: 1fr;
+  .ab-doc {
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .ab-doc-dl {
+    grid-column: 2;
+    justify-self: start;
   }
 
   .ab-row {

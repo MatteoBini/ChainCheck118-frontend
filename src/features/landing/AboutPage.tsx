@@ -1,25 +1,37 @@
-import { ArrowLeft, ArrowUpRight, LinkIcon } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Download, FileText, LinkIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PATHS } from '@/components/layout';
 
-const STEPS = [
+// PDF serviti da public/files: le fasi del caso didattico, nell'ordine del corso.
+const DOCS = [
   {
-    title: 'Checklist di turno',
-    text: "A inizio turno l'equipaggio compila la checklist del mezzo. Il backend la serializza in JSON canonico e ne calcola l'hash SHA-256.",
+    file: '1. Specifica dei requisiti.pdf',
+    title: 'Specifica dei requisiti',
+    text: 'Il problema, gli attori coinvolti e i requisiti funzionali e non funzionali del sistema.',
   },
   {
-    title: 'Scrittura on-chain',
-    text: "L'hash viene registrato dallo smart contract ChainCheckRegistry insieme a tipo, mittente e timestamp. Il dato resta nel database, la sua impronta sulla blockchain.",
+    file: '2. Progettazione del sistema.pdf',
+    title: 'Progettazione del sistema',
+    text: "L'architettura: componenti, modello dei dati, interfacce e scelte progettuali.",
   },
   {
-    title: 'Ispezione collegata',
-    text: "L'ispettore verifica lo stesso mezzo: la sua ispezione viene registrata on-chain con un riferimento all'hash della checklist originale.",
+    file: '3. Implementazione del sistema.pdf',
+    title: 'Implementazione del sistema',
+    text: 'Come il progetto è stato tradotto in codice: frontend, backend e smart contract.',
   },
   {
-    title: 'Confronto e segnalazioni',
-    text: 'Le due registrazioni vengono confrontate: ogni discrepanza diventa una segnalazione visibile in tempo reale alla centrale operativa.',
+    file: '4. Testing.pdf',
+    title: 'Testing',
+    text: 'La strategia di verifica adottata e i risultati delle prove sul sistema.',
+  },
+  {
+    file: '5. Scrittura di una breve relazione finale.pdf',
+    title: 'Relazione finale',
+    text: 'Una sintesi del lavoro svolto, dei risultati ottenuti e dei possibili sviluppi.',
   },
 ] as const;
+
+const docHref = (file: string) => `/files/${encodeURIComponent(file)}`;
 
 const ROLES = [
   { name: 'Soccorritore', text: 'Compila le checklist di turno e consulta le proprie segnalazioni.' },
@@ -68,16 +80,41 @@ export function AboutPage() {
           </p>
         </section>
 
-        <section className="ab-section" aria-labelledby="ab-how">
-          <h2 id="ab-how" className="ab-h2">
-            Come funziona
+        <section className="ab-section" aria-labelledby="ab-docs">
+          <h2 id="ab-docs" className="ab-h2">
+            Documentazione di progetto
           </h2>
-          <ol className="ab-steps">
-            {STEPS.map((step, i) => (
-              <li key={step.title} className="ab-step">
-                <span className="ab-step-n">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="ab-h3">{step.title}</h3>
-                <p className="ab-text">{step.text}</p>
+          <p className="ab-text ab-docs-lead">
+            Il caso didattico è documentato in cinque fasi, dalla raccolta dei requisiti alla relazione
+            finale. Ogni documento si apre nel browser o si può scaricare in PDF.
+          </p>
+          <ol className="ab-docs">
+            {DOCS.map((doc, i) => (
+              <li key={doc.file} className="ab-doc">
+                <span className="ab-doc-n" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div className="ab-doc-body">
+                  <a
+                    href={docHref(doc.file)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ab-doc-title"
+                  >
+                    <FileText size={16} aria-hidden="true" />
+                    {doc.title}
+                  </a>
+                  <p className="ab-text">{doc.text}</p>
+                </div>
+                <a
+                  href={docHref(doc.file)}
+                  download={doc.file}
+                  className="btn ab-doc-dl"
+                  aria-label={`Scarica ${doc.title} (PDF)`}
+                >
+                  <Download size={15} aria-hidden="true" />
+                  <span>PDF</span>
+                </a>
               </li>
             ))}
           </ol>
