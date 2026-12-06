@@ -29,6 +29,11 @@ const DOCS = [
     title: 'Relazione finale',
     text: 'Una sintesi del lavoro svolto, dei risultati ottenuti e dei possibili sviluppi.',
   },
+  {
+    file: '6. Scelte di compromesso e possibili sviluppi futuri.pdf',
+    title: '6. Limiti noti, scelte di compromesso e possibili sviluppi futuri',
+    text: 'Una sintesi del lavoro svolto, dei risultati ottenuti e dei possibili sviluppi.',
+  },
 ] as const;
 
 const docHref = (file: string) => `/files/${encodeURIComponent(file)}`;
