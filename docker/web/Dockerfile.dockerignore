@@ -10,7 +10,6 @@ coverage
 .env.*
 !.env.example
 docs
-tests/e2e
 *.log
 *.tsbuildinfo
 .DS_Store
