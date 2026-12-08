@@ -727,8 +727,8 @@ a {
 }
 
 .map-legend .map-marker.is-inspector {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
 }
 
 /* divIcon senza lo sfondo bianco predefinito di Leaflet. */
@@ -755,18 +755,13 @@ a {
   background: var(--acc);
 }
 
-/* Quadrato ruotato (rombo); la lettera resta dritta. */
+/* Quadrato rosso: forma e colore lo distinguono dal cerchio blu del soccorritore. */
 .map-marker.is-inspector {
   width: 22px;
   height: 22px;
   margin: 2px;
   border-radius: 3px;
-  background: var(--warn);
-  transform: rotate(45deg);
-}
-
-.map-marker.is-inspector > span {
-  transform: rotate(-45deg);
+  background: var(--bad);
 }
 
 .map-marker.is-own {
