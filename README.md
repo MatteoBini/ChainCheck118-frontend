@@ -1,7 +1,7 @@
 # ChainCheck118 – frontend
 
 Certificazione su blockchain delle checklist dei mezzi di soccorso 118.
-Progetto d'esame del corso di **Tecnologie Internet** (Università di Parma, prof. Michele Tomaiuolo).
+Progetto d'esame del corso di **Tecnologie Internet** (Università di Parma, prof. Michele Amoretti).
 
 **Stack:** React 18 + TypeScript, Vite, React Router, Leaflet, Socket.IO client; in produzione nginx.
 
